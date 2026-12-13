@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "orbit-wars"
+version = "1.0.0"
+description = "19th Place Gold Medal solution for Kaggle Orbit Wars: fast GPU simulator, OrbitNet graph transformer, replay behavior cloning, self-play PPO, and deployment calibration."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Maciej Sypetkowski" },
+    { name = "Natalia Jaśkowska" },
+]
+keywords = ["orbit-wars", "kaggle", "reinforcement-learning", "behavior-cloning", "ppo", "graph-transformer", "gpu-simulator"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=1.26.0",
+    "numba>=0.60.0",
+    "torch>=2.3.0",
+]
+
+[project.optional-dependencies]
+eval = [
+    "kaggle-environments>=1.28.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+]
+
+[project.scripts]
+orbit-wars = "orbit_wars.cli:main"
+
+[project.urls]
+Writeup = "https://www.kaggle.com/competitions/orbit-wars/writeups/19th-place-gold-writeup"
+Competition = "https://www.kaggle.com/competitions/orbit-wars"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "UP"]
+ignore = ["E501"]

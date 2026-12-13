@@ -1,0 +1,14 @@
+{
+  "torch_threads": 2,
+  "profile_timing": false,
+  "agent_2p": {
+    "checkpoint": "model_2p.pt",
+    "count_bias_baked": 1.73,
+    "size_bias": -1.01
+  },
+  "agent_4p": {
+    "checkpoint": "model_4p.pt",
+    "count_bias_baked": 0.68,
+    "size_bias": -1.33
+  }
+}

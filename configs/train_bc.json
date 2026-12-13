@@ -1,0 +1,24 @@
+{
+  "description": "Reference Behavior Cloning configuration for OrbitNet (run separately for 2p and 4p).",
+  "d_model": 384,
+  "d_edge": 96,
+  "n_layers": 8,
+  "n_heads": 8,
+  "d_ff": 1152,
+  "kmax": 40,
+  "epochs": 20,
+  "batch_size": 128,
+  "lr": 5e-4,
+  "lr_schedule": "cosine",
+  "warmup_frac": 0.05,
+  "weight_decay": 1e-4,
+  "grad_clip": 1.0,
+  "precision": "bf16",
+  "compile": true,
+  "replay_extraction": {
+    "window_days": 3,
+    "keep_frac": 0.12,
+    "won_only": true,
+    "last_days": 14
+  }
+}
